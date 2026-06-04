@@ -10,7 +10,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #020408;
+      background: linear-gradient(135deg, #0a1628 0%, #0c2a4a 35%, #0e3d6e 65%, #0a2a5a 100%);
       color: #e2e8f0;
       overflow-x: hidden;
     }
@@ -32,7 +32,7 @@
       z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 40px;
-      background: #020408ee;
+      background: #0a1628ee;
       backdrop-filter: blur(12px);
       border-bottom: 1px solid #1e293b;
     }
@@ -58,7 +58,7 @@
 
     .neural-col {
       width: 100%;
-      height: 320px;
+      height: 500px;
       flex-shrink: 0;
       border-bottom: 1px solid #0f172a;
       position: relative;
@@ -264,7 +264,7 @@
 
     @media (max-width: 900px) {
       #page1 { flex-direction: column; }
-      .neural-col { width: 100%; height: 400px; position: relative; top: 0; border-right: none; border-bottom: 1px solid #0f172a; }
+      .neural-col { width: 100%; height: 500px; position: relative; top: 0; border-right: none; border-bottom: 1px solid #0f172a; }
       .content-col { padding: 30px 20px; }
       .metrics { grid-template-columns: repeat(3, 1fr); }
       #page2 { padding: 80px 20px 60px; }
@@ -764,7 +764,7 @@
     LAYERS.forEach((layer, li) => {
       const x    = padX + (usableW / (nLayers - 1)) * li;
       const n    = layer.nodes.length;
-      const yPad = 32;
+      const yPad = 55;
       layer.nodes.forEach((nd, ni) => {
         const y = n === 1
           ? H / 2
@@ -956,13 +956,13 @@
       ctx.stroke();
 
       // Emoji
-      ctx.font = `${node.r * 0.85}px sans-serif`;
+      ctx.font = `${node.r * 1.0}px sans-serif`;
       ctx.textAlign    = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(node.emoji, node.x, node.y);
 
       // Sub-label below node
-      ctx.font      = '500 9px -apple-system, sans-serif';
+      ctx.font      = '600 12px -apple-system, sans-serif';
       ctx.fillStyle = node.color + 'aa';
       ctx.fillText(node.sub, node.x, node.y + node.r + 13);
     });
@@ -974,10 +974,10 @@
       const avgX = layerNodes.reduce((s, n) => s + n.x, 0) / layerNodes.length;
       const minY = Math.min(...layerNodes.map(n => n.y));
       ctx.save();
-      ctx.font      = '700 8px -apple-system, sans-serif';
+      ctx.font      = '700 11px -apple-system, sans-serif';
       ctx.fillStyle = layer.color + '88';
       ctx.textAlign = 'center';
-      ctx.fillText(layer.label, avgX, minY - NODE_R - 8);
+      ctx.fillText(layer.label, avgX, Math.max(14, minY - NODE_R - 8));
       ctx.restore();
     });
 
